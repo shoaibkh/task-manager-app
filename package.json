@@ -1,0 +1,5 @@
+{
+  "name": "task-manager-app",
+  "private": true,
+  "workspaces": ["backend", "frontend"]
+}
