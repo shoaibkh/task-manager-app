@@ -121,6 +121,13 @@ export default function App() {
     }
   }
 
+  const getLocalDateTimeMin = () => {
+    const now = new Date();
+    const offset = now.getTimezoneOffset();
+    const local = new Date(now.getTime() - offset * 60 * 1000);
+    return local.toISOString().slice(0, 16);
+  };
+
   async function handleCreateTask(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -271,6 +278,7 @@ export default function App() {
               className="input"
               type="datetime-local"
               value={taskForm.dueDate}
+              min={getLocalDateTimeMin()}
               onChange={(e) => setTaskForm((current) => ({ ...current, dueDate: e.target.value }))}
             />
             <button className="btn primary" type="submit" disabled={loading}>
