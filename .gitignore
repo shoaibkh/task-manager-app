@@ -1,7 +1,6 @@
 backend/.env
 node_modules/
-fronttend/node_modules/
-dist/
+frontend/node_modules/
 build/
 *.log
 frontend/.env
